@@ -12,7 +12,9 @@ int main(int argc, char *argv[]) {
     input::FileReader file = input::FileReader(a, argv[1]);
 
     std::unordered_map<char, u8> m{{'r', 0}, {'o', 1}, {'y', 2}, {'g', 3}, {'b', 4}, {'v', 5}};
+    std::array<std::pair<char, u16>, 6> sum{{{'r', 0}, {'v', 0}, {'b', 0}, {'g', 0}, {'y', 0}, {'o', 0}}};
     u16 distance{};
+    u16 distance_2{};
 
     char start = 'r';
 
@@ -26,10 +28,24 @@ int main(int argc, char *argv[]) {
                 distance += v + (6 - m[start]);
                 start = c;
             }
+            for (auto& [colour, count] : sum) {
+                if (colour == c) { ++count; break; }
+            }
         }
     }
 
-    std::cout << "Result: " << distance << '\n';
+
+    char prev = 'r';
+
+    for (auto& [colour, count] : sum) {
+        if (count == 0) continue;
+        distance_2 += (count - 1) * 6;
+        if (colour == prev) continue;
+        distance_2 += m[colour] + (6 - m[prev]);
+        prev = colour;
+    }
+
+    std::cout << "Result: " << distance << ", " << distance_2 << '\n';
 
     return 0;
 }

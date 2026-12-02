@@ -26,20 +26,20 @@ Put your own input at `dayN/input.txt`.
 
 ## Progress
 
-| Day | Part 1 | Part 2 | Time  |
-|-----|:------:|:------:|:-----:|
-|  1  | Done   | Done   | 0.9ms |
-|  2  |        |        |       |
-|  3  |        |        |       |
-|  4  |        |        |       |
-|  5  |        |        |       |
-|  6  |        |        |       |
-|  7  |        |        |       |
-|  8  |        |        |       |
-|  9  |        |        |       |
-| 10  |        |        |       |
-| 11  |        |        |       |
-| 12  |        |        |       |
+| Day | Part 1 | Part 2 | Time   |
+|-----|:------:|:------:|:------:|
+|  1  | Done   | Done   |  0.9ms |
+|  2  | Done   | Done   | ~0.2ms |
+|  3  |        |        |        |
+|  4  |        |        |        |
+|  5  |        |        |        |
+|  6  |        |        |        |
+|  7  |        |        |        |
+|  8  |        |        |        |
+|  9  |        |        |        |
+| 10  |        |        |        |
+| 11  |        |        |        |
+| 12  |        |        |        |
 
 Times measured with hyperfine, minus process startup.
 
