@@ -3,61 +3,56 @@
 #include "types.hpp"
 
 #include <iostream>
-#include <unordered_set>
 #include <vector>
-#include <limits>
+#include <bitset>
 
 int main(int argc, char *argv[]) {
     if (argc < 2) { std::cerr << "Usage: day3 <input>\n"; return 1; }
 
     arena::Arena a(1024 * 1024 * 1024);
     input::FileReader file = input::FileReader(a, argv[1]);
-    arena::ArenaAllocator<u64> alloc(&a);
 
-    std::unordered_set<u64,
-        std::hash<u64>,
-        std::equal_to<u64>,
-        arena::ArenaAllocator<u64>
-    > needed_coords(0, alloc);
+    std::bitset<(std::numeric_limits<u8>::max() + 1) * (std::numeric_limits<u8>::max() + 1)> coords;
     std::vector<u16> vec{};
-    vec.reserve(std::numeric_limits<u8>::max() + 1);
 
+    u8 max_col{};
     u8 row{};
     u64 squares{};
-    std::size_t vec_size{};
 
     while (auto line = file.next_line()) {
         u8 col{};
         for (char c : *line) {
-            if (c == '#') vec.push_back((col << 8) | row);
+            if (c == '#') {
+                u16 coord = static_cast<u16>((col << 8) | row);
+                vec.push_back(coord);
+                coords.set(coord);
+            }
             ++col;
         }
-
-        for (std::size_t i = 0; i < vec.size(); ++i) {
-            u8 ax = vec[i] >> 8;
-            u8 ay = vec[i] & 255;
-            for (std::size_t j = (vec_size - 1) + i + 1; j < vec.size(); j++) {
-                u8 bx = vec[j] >> 8;
-                u8 by = vec[j] & 255;
-                if (ax >= bx) continue;
-
-                u64 coords = (vec[i] << 16) | vec[j];
-                if (needed_coords.erase(coords)) { ++squares; }
-
-                u8 diff_h = bx - ax;
-                u8 diff_v = by - ay;
-
-                u64 potential_coords = (((ax - diff_v) << 8) | ay + diff_h) << 16 | (((bx - diff_v) << 8) | by + diff_h);
-                needed_coords.insert(potential_coords);
-            }
-            if (vec_size > 1) --vec_size;
-
-        }
+        if (col > max_col) max_col = col;
         ++row;
-        vec_size = vec.size();
     }
 
-    std::cout << "Result: " << squares << '\n';
+    auto is_tree = [&](const i16 x, const i16 y) {
+        return x >= 0 && x < max_col && y >= 0 && y < row && coords.test((x << 8) | y);
+    };
+
+    for (std::size_t i = 0; i < vec.size(); ++i) {
+        const i16 ax = vec[i] >> 8;
+        const i16 ay = vec[i] & 255;
+        for (std::size_t j = i + 1; j < vec.size(); ++j) {
+            const i16 bx = vec[j] >> 8;
+            const i16 by = vec[j] & 255;
+
+            const i16 diff_x = -(by - ay);
+            const i16 diff_y = bx - ax;
+
+            if (is_tree(ax - diff_x, ay - diff_y) && is_tree(bx - diff_x, by - diff_y)) ++squares;
+            if (is_tree(ax + diff_x, ay + diff_y) && is_tree(bx + diff_x, by + diff_y)) ++squares;
+        }
+    }
+
+    std::cout << "Result: " << squares / 4 << '\n';
 
     return 0;
 }

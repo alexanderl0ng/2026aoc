@@ -30,7 +30,7 @@ Put your own input at `dayN/input.txt`.
 |-----|:------:|:------:|:------:|
 |  1  | Done   | Done   |  0.9ms |
 |  2  | Done   | Done   | ~0.2ms |
-|  3  | Done   | Done   | 22.8ms |
+|  3  | Done   | Done   |  3.1ms |
 |  4  |        |        |        |
 |  5  |        |        |        |
 |  6  |        |        |        |
