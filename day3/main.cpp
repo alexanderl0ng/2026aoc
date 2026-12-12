@@ -7,6 +7,8 @@
 #include <bitset>
 
 int main(int argc, char *argv[]) {
+    std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
+
     if (argc < 2) { std::cerr << "Usage: day3 <input>\n"; return 1; }
 
     arena::Arena a(1024 * 1024 * 1024);
@@ -51,6 +53,9 @@ int main(int argc, char *argv[]) {
             if (is_tree(ax + diff_x, ay + diff_y) && is_tree(bx + diff_x, by + diff_y)) ++squares;
         }
     }
+
+    std::chrono::steady_clock::time_point end = std::chrono::steady_clock::now();
+    std::cout << "Time difference: " << std::chrono::duration_cast<std::chrono::nanoseconds>(end - begin).count() << "[ns]\n";
 
     std::cout << "Result: " << squares / 4 << '\n';
 
