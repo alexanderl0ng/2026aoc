@@ -32,7 +32,7 @@ Put your own input at `dayN/input.txt`.
 |  2  | Done   | Done   |   49.8μs |
 |  3  | Done   | Done   | 2952.0μs |
 |  4  | Done   | Done   |  343.9μs |
-|  5  |        |        |          |
+|  5  | Done   | Done   |  369.8μs |
 |  6  |        |        |          |
 |  7  |        |        |          |
 |  8  |        |        |          |
