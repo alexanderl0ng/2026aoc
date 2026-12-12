@@ -26,20 +26,20 @@ Put your own input at `dayN/input.txt`.
 
 ## Progress
 
-| Day | Part 1 | Part 2 | Time   |
-|-----|:------:|:------:|:------:|
-|  1  | Done   | Done   |  0.9ms |
-|  2  | Done   | Done   | ~0.2ms |
-|  3  | Done   | Done   |  3.1ms |
-|  4  | Done   | Done   |  0.5ms |
-|  5  |        |        |        |
-|  6  |        |        |        |
-|  7  |        |        |        |
-|  8  |        |        |        |
-|  9  |        |        |        |
-| 10  |        |        |        |
-| 11  |        |        |        |
-| 12  |        |        |        |
+| Day | Part 1 | Part 2 | Time     |
+|-----|:------:|:------:|:--------:|
+|  1  | Done   | Done   |   35.8μs |
+|  2  | Done   | Done   |   49.8μs |
+|  3  | Done   | Done   | 2952.0μs |
+|  4  | Done   | Done   |  343.9μs |
+|  5  |        |        |          |
+|  6  |        |        |          |
+|  7  |        |        |          |
+|  8  |        |        |          |
+|  9  |        |        |          |
+| 10  |        |        |          |
+| 11  |        |        |          |
+| 12  |        |        |          |
 
-Times measured with hyperfine, minus process startup.
+Times are measured using `chrono` in each individual file. Then using a bash script each file running each file 500 times, with 20 warmup runs.
 
