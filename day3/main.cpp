@@ -8,7 +8,6 @@
 
 int main(int argc, char *argv[]) {
     std::chrono::steady_clock::time_point begin = std::chrono::steady_clock::now();
-
     if (argc < 2) { std::cerr << "Usage: day3 <input>\n"; return 1; }
 
     arena::Arena a(1024 * 1024 * 1024);
